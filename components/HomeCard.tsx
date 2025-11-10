@@ -1,6 +1,6 @@
 "use client";
 import Image from 'next/image'
-import React from 'react'
+import React, { useState } from 'react'
 
 type HomeProps = {
     img: string;
@@ -10,7 +10,8 @@ type HomeProps = {
     handleClick: () => void;
 }
 const HomeCard = ({ img, title, description, className, handleClick }: HomeProps) => {
-    return (
+     const [name, setName]= useState();
+        return (
         <div className={`${className} cursor-pointer px-5 py-6 flex flex-col  justify-between w-full xl:max-w-[270px] min-h-[260px] rounded-[14px]`} onClick={handleClick}>
             <div className='rounded-[10px] flex-center glassmorphism size-12'>
                 <Image src={img} alt={title} width={27} height={27} />
